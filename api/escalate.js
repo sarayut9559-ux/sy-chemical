@@ -1,4 +1,4 @@
-const TARGET = 'sales@sy-chemical.com';
+const TARGET = 'Sarayutchemical@gmail.com';
 const limited = new Map();
 const json = (res, status, body) => res.status(status).setHeader('Cache-Control', 'no-store').json(body);
 

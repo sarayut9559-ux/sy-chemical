@@ -54,7 +54,7 @@ function makeRequest(overrides = {}) {
   await handler(makeRequest(), res);
   assert.equal(res.code, 200);
   assert.equal(payload.url, 'https://api.resend.com/emails');
-  assert.deepEqual(JSON.parse(payload.options.body).to, ['sales@sy-chemical.com']);
+  assert.deepEqual(JSON.parse(payload.options.body).to, ['Sarayutchemical@gmail.com']);
   assert.equal(JSON.parse(payload.options.body).reply_to, 'buyer@example.com');
   assert.equal(payload.options.headers['Idempotency-Key'], 'c534b358-1a18-400d-9b80-49ccbf028ac1');
 
