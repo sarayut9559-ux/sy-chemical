@@ -27,6 +27,11 @@ function makeRequest(overrides = {}) {
 }
 (async () => {
   let res = makeResponse();
+  await handler(makeRequest({ method: 'GET' }), res);
+  assert.equal(res.code, 200);
+  assert.equal(res.body.available, false);
+
+  res = makeResponse();
   await handler(makeRequest({ headers: { origin: 'https://attacker.example' } }), res);
   assert.equal(res.code, 403);
 
@@ -44,6 +49,9 @@ function makeRequest(overrides = {}) {
 
   process.env.RESEND_API_KEY = 'test-secret';
   process.env.RESEND_FROM_EMAIL = 'Website <website@sy-chemical.com>';
+  res = makeResponse();
+  await handler(makeRequest({ method: 'GET' }), res);
+  assert.equal(res.body.available, true);
   const originalFetch = global.fetch;
   let payload;
   global.fetch = async (url, options) => {

@@ -10,6 +10,7 @@
     contact: 'You can contact S.Y. Chemical by phone, WhatsApp or email. The contact section has the current channels.',
     process: 'Start with the application and water conditions, then confirm the product grade and supporting documents with our team before ordering.',
     handoff: 'This needs a team review. Enter your email and press Send; the website will submit your question and this conversation to our team.',
+    unconfigured: 'Automatic email handoff is being set up. Please leave your reply address, then open an email draft to review and send yourself.',
     sending: 'Sending your question…',
     sent: 'Our email service accepted your inquiry for delivery. The team can reply to the address you supplied.',
     failed: 'The website could not confirm delivery. Please check for a reply before sending again. You can also open an email draft to review and send yourself:',
@@ -29,6 +30,7 @@
     contact: 'ติดต่อ S.Y. Chemical ได้ทางโทรศัพท์ WhatsApp หรืออีเมล ดูช่องทางทั้งหมดในส่วนติดต่อด้านล่างครับ',
     process: 'เริ่มจากลักษณะงานและสภาพน้ำ จากนั้นให้ทีมงานยืนยันเกรดสินค้าและเอกสารประกอบก่อนสั่งซื้อครับ',
     handoff: 'เรื่องนี้ต้องให้ทีมงานตรวจสอบครับ กรุณากรอกอีเมลแล้วกดส่ง ระบบจะส่งคำถามและบทสนทนานี้ให้ทีมงาน',
+    unconfigured: 'ระบบส่งอีเมลอัตโนมัติกำลังตั้งค่าอยู่ กรุณาใส่อีเมลติดต่อกลับ แล้วเปิดร่างอีเมลเพื่อตรวจสอบและกดส่งด้วยตนเองครับ',
     sending: 'กำลังส่งคำถามทางอีเมล…',
     sent: 'ระบบอีเมลรับคำถามเพื่อจัดส่งแล้วครับ ทีมงานสามารถตอบกลับตามอีเมลที่ให้ไว้',
     failed: 'เว็บไซต์ยังยืนยันการจัดส่งไม่ได้ กรุณาตรวจสอบการตอบกลับก่อนส่งซ้ำ หรือเปิดร่างอีเมลเพื่อตรวจสอบและส่งด้วยตนเอง:',
@@ -57,6 +59,14 @@
   const transcript = [];
   let pendingQuestion = '';
   let requestId = '';
+  let canSend = window.location.protocol === 'file:' ? false : null;
+
+  if (canSend === null) {
+    fetch('/api/escalate', { method: 'GET' })
+      .then(response => response.ok ? response.json() : { available: false })
+      .then(data => { canSend = data.available === true; })
+      .catch(() => { canSend = false; });
+  }
 
   function say(role, value) {
     const bubble = document.createElement('div');
@@ -145,7 +155,7 @@
       handoff.hidden = true;
       pendingQuestion = '';
     } else {
-      say('bot', copy.handoff);
+      say('bot', canSend === false ? copy.unconfigured : copy.handoff);
       handoff.hidden = false;
       pendingQuestion = value;
       requestId = newRequestId();
@@ -159,6 +169,7 @@
     const inquiry = pendingQuestion;
     const id = requestId;
     if (window.location.protocol === 'file:') { showEmailFallback(copy.offline, replyEmail, inquiry); return; }
+    if (canSend === false) { showEmailFallback(copy.unconfigured, replyEmail, inquiry); return; }
     submitHandoff.disabled = true;
     status.textContent = copy.sending;
     try {

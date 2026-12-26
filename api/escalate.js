@@ -3,6 +3,11 @@ const limited = new Map();
 const json = (res, status, body) => res.status(status).setHeader('Cache-Control', 'no-store').json(body);
 
 module.exports = async function handler(req, res) {
+  // A public capability check avoids asking customers for contact details when
+  // the sending integration has not been configured yet.
+  if (req.method === 'GET') return json(res, 200, {
+    available: Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL)
+  });
   if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method' });
   const host = req.headers.host;
   const origin = req.headers.origin;

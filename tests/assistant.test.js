@@ -12,7 +12,7 @@ function element() {
     setAttribute() {}, focus() {}
   };
 }
-function setup(language, { protocol = 'https:', uuid = true, fetchOk = true } = {}) {
+function setup(language, { protocol = 'https:', uuid = true, fetchOk = true, available = true } = {}) {
   const names = ['.sy-chat-toggle','.sy-chat-panel','.sy-chat-close','.sy-chat-messages','.sy-chat-form','.sy-chat-question','.sy-chat-handoff','.sy-chat-email','.sy-chat-consent','.sy-chat-status','.sy-chat-handoff-submit','.sy-chat-honey'];
   const els = Object.fromEntries(names.map(name => [name, element()]));
   const root = {
@@ -32,7 +32,11 @@ function setup(language, { protocol = 'https:', uuid = true, fetchOk = true } = 
     window: { location: { protocol } },
     crypto: uuid ? { randomUUID: () => 'c534b358-1a18-400d-9b80-49ccbf028ac1' } : {},
     TextEncoder,
-    fetch: async (url, options) => { request = { url, options }; return { ok: fetchOk }; },
+    fetch: async (url, options) => {
+      if (options?.method === 'GET') return { ok: true, json: async () => ({ available }) };
+      request = { url, options };
+      return { ok: fetchOk };
+    },
     console
   };
   vm.runInNewContext(fs.readFileSync('assistant.js','utf8'), context);
@@ -99,6 +103,19 @@ function setup(language, { protocol = 'https:', uuid = true, fetchOk = true } = 
     assert.match(link.href, /^mailto:Sarayutchemical@gmail\.com\?/);
     assert.match(decodeURIComponent(link.href), /What is the PAC price/);
     assert.equal(els['.sy-chat-handoff'].hidden, false);
+  }
+  {
+    const { els, event, getRequest } = setup('th', { available: false });
+    await new Promise(resolve => setImmediate(resolve));
+    els['.sy-chat-toggle'].listeners.click();
+    els['.sy-chat-question'].value = 'PAC 30% ราคาเท่าไร';
+    els['.sy-chat-form'].listeners.submit(event);
+    assert.match(els['.sy-chat-messages'].children.at(-1).textContent, /กำลังตั้งค่า/);
+    els['.sy-chat-email'].value = 'buyer@example.com';
+    els['.sy-chat-consent'].checked = true;
+    await els['.sy-chat-handoff'].listeners.submit(event);
+    assert.equal(getRequest(), undefined, 'unconfigured service must not POST private chat data');
+    assert.match(els['.sy-chat-status'].children.at(-1).href, /^mailto:Sarayutchemical@gmail\.com\?/);
   }
   console.log('Bilingual assistant checks passed');
 })().catch(error => { console.error(error); process.exitCode = 1; });
