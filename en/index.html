@@ -21,9 +21,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sy-chemical.vercel.app/en/" />
   <meta property="og:image" content="https://sy-chemical.vercel.app/images/logo.png" />
-  <link rel="preload" as="image" href="../images/hero-water-treatment.webp" type="image/webp" />
+  <link rel="preload" as="image" href="../images/hero-2027.webp" type="image/webp" />
   <link rel="stylesheet" href="../styles.css" />
   <script src="../guide.js" defer></script>
+  <script src="../assistant.js" defer></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -55,7 +56,7 @@
       <div class="hero-actions"><a class="btn primary" href="#guide">Prepare an inquiry <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#solutions">Explore solutions</a></div>
       <p class="hero-footnote">Thailand · Lao PDR &nbsp; / &nbsp; Product selection reviewed by our team</p>
     </div>
-    <div class="hero-aside" aria-label="Water treatment operations"><div class="hero-image"><img src="../images/hero-water-treatment.webp" alt="Water treatment and industrial facility" /></div><div class="hero-panel"><span class="panel-index">01 / 03</span><strong>Start with water quality<br />and your operating goal</strong><span>Connect site needs to product details that must be verified</span></div></div>
+    <div class="hero-aside" aria-label="Water treatment operations"><div class="hero-image"><img src="../images/hero-2027.webp" alt="Concept image of water treatment and industrial processes" /><span class="visual-label">Concept visual · 2027</span></div><div class="hero-panel"><span class="panel-index">01 / 03</span><strong>Start with water quality<br />and your operating goal</strong><span>Connect site needs to product details that must be verified</span></div></div>
   </div>
 </section>
 
@@ -72,7 +73,7 @@
     <a class="solution-card solution-water" href="#guide"><span>01 / WATERWORKS</span><h3>Waterworks</h3><p>Turbidity, coagulation and water quality management</p><b>Prepare your brief ↗</b></a>
     <a class="solution-card solution-waste" href="#guide"><span>02 / WASTEWATER</span><h3>Wastewater</h3><p>Flocculation, solids separation and sludge handling</p><b>Prepare your brief ↗</b></a>
     <a class="solution-card solution-industry" href="#guide"><span>03 / INDUSTRY</span><h3>Industrial processes</h3><p>Water conditioning, pH control and process needs</p><b>Prepare your brief ↗</b></a>
-  </div></div></section>
+  </div><p class="concept-note">Application images are illustrative concepts, not actual S.Y. Chemical facilities or product photographs.</p></div></section>
 
 
     <section class="section" id="products">
@@ -197,6 +198,23 @@
 
   <div class="mobile-contact-bar" aria-label="Quick mobile contact">
     <a href="tel:0803334994" aria-label="Call S.Y. Chemical Thailand at +66 80 333 4994">Call</a><a class="line" href="https://line.me/ti/p/CYmRqcKsBF" target="_blank" rel="noopener noreferrer" aria-label="Contact S.Y. Chemical on LINE">LINE</a><a class="whatsapp" href="https://wa.me/8562059951727" target="_blank" rel="noopener noreferrer" aria-label="Contact S.Y. Chemical on WhatsApp">WhatsApp</a>
+  </div>
+  <div class="sy-assistant" id="sy-assistant" data-lang="en">
+    <button class="sy-chat-toggle" type="button" aria-expanded="false" aria-controls="sy-chat-panel">✦ <span>Ask S.Y.</span></button>
+    <section class="sy-chat-panel" id="sy-chat-panel" aria-label="S.Y. Chemical information assistant" hidden>
+      <header class="sy-chat-head"><div><small>S.Y. CHEMICAL / HELP</small><strong>Product information assistant</strong></div><button type="button" class="sy-chat-close" aria-label="Close chat">×</button></header>
+      <p class="sy-chat-note">General information only · Specific questions go to our team</p>
+      <div class="sy-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div class="sy-chat-suggestions"><button type="button" data-question="What products do you offer?">Products</button><button type="button" data-question="Where do you serve?">Service areas</button><button type="button" data-question="How do I request a quote?">Quotation</button></div>
+      <form class="sy-chat-handoff" hidden>
+        <label>Email for a reply<input class="sy-chat-email" type="email" maxlength="254" required autocomplete="email" placeholder="you@company.com" /></label>
+        <label class="sy-chat-consent-label"><input class="sy-chat-consent" type="checkbox" required /> I agree to email this question and conversation to the S.Y. Chemical team.</label>
+        <label class="sy-chat-honeypot" aria-hidden="true">Website<input class="sy-chat-honey" type="text" tabindex="-1" autocomplete="off" /></label>
+        <button class="sy-chat-handoff-submit" type="submit">Email our team ↗</button>
+      </form>
+      <p class="sy-chat-status" role="status"></p>
+      <form class="sy-chat-form"><label class="sr-only" for="sy-chat-question-en">Your question</label><input id="sy-chat-question-en" class="sy-chat-question" type="text" maxlength="2000" placeholder="Type your question…" /><button type="submit" aria-label="Send question">➤</button></form>
+    </section>
   </div>
 </body>
 </html>

@@ -21,9 +21,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sy-chemical.vercel.app/" />
   <meta property="og:image" content="https://sy-chemical.vercel.app/images/logo.png" />
-  <link rel="preload" as="image" href="images/hero-water-treatment.webp" type="image/webp" />
+  <link rel="preload" as="image" href="images/hero-2027.webp" type="image/webp" />
   <link rel="stylesheet" href="styles.css" />
   <script src="guide.js" defer></script>
+  <script src="assistant.js" defer></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -64,7 +65,7 @@
       <p class="hero-footnote">Thailand · Lao PDR &nbsp; / &nbsp; Product selection reviewed by our team</p>
     </div>
     <div class="hero-aside" aria-label="ภาพสินค้าและการทำงาน">
-      <div class="hero-image"><img src="images/hero-water-treatment.webp" alt="ระบบบำบัดน้ำและงานอุตสาหกรรม" /></div>
+      <div class="hero-image"><img src="images/hero-2027.webp" alt="ภาพประกอบแนวคิดระบบบำบัดน้ำและงานอุตสาหกรรม" /><span class="visual-label">ภาพประกอบแนวคิด · 2027</span></div>
       <div class="hero-panel"><span class="panel-index">01 / 03</span><strong>เริ่มจากคุณภาพน้ำ<br />และเป้าหมายของระบบ</strong><span>เชื่อมปัญหาหน้างานกับข้อมูลสินค้าที่ต้องยืนยัน</span></div>
     </div>
   </div>
@@ -87,6 +88,7 @@
       <a class="solution-card solution-waste" href="#guide"><span>02 / WASTEWATER</span><h3>ระบบน้ำเสีย</h3><p>การรวมตะกอน การแยกของแข็ง และการจัดการตะกอน</p><b>เตรียมข้อมูลหน้างาน ↗</b></a>
       <a class="solution-card solution-industry" href="#guide"><span>03 / INDUSTRY</span><h3>โรงงานอุตสาหกรรม</h3><p>การปรับสภาพน้ำ การควบคุม pH และงานกระบวนการ</p><b>เตรียมข้อมูลหน้างาน ↗</b></a>
     </div>
+    <p class="concept-note">ภาพประกอบหมวดงานเป็นภาพสร้างเพื่อสื่อแนวคิด ไม่ใช่ภาพสถานที่หรือสินค้าจริงของบริษัท</p>
   </div>
 </section>
 
@@ -290,6 +292,23 @@
     <a href="tel:0803334994" aria-label="โทร S.Y. Chemical เบอร์ไทยหลัก 080-3334994">โทร</a>
     <a class="line" href="https://line.me/ti/p/CYmRqcKsBF" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ S.Y. Chemical ทาง LINE">LINE</a>
     <a class="whatsapp" href="https://wa.me/8562059951727" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ S.Y. Chemical ทาง WhatsApp">WhatsApp</a>
+  </div>
+  <div class="sy-assistant" id="sy-assistant" data-lang="th">
+    <button class="sy-chat-toggle" type="button" aria-expanded="false" aria-controls="sy-chat-panel">✦ <span>ถาม S.Y.</span></button>
+    <section class="sy-chat-panel" id="sy-chat-panel" aria-label="ผู้ช่วยข้อมูล S.Y. Chemical" hidden>
+      <header class="sy-chat-head"><div><small>S.Y. CHEMICAL / HELP</small><strong>ผู้ช่วยข้อมูลเบื้องต้น</strong></div><button type="button" class="sy-chat-close" aria-label="ปิดหน้าสนทนา">×</button></header>
+      <p class="sy-chat-note">ตอบจากข้อมูลทั่วไปของบริษัท · เรื่องเฉพาะส่งต่อทีมงาน</p>
+      <div class="sy-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div class="sy-chat-suggestions"><button type="button" data-question="มีสินค้าอะไรบ้าง">สินค้า</button><button type="button" data-question="พื้นที่บริการอยู่ที่ไหน">พื้นที่บริการ</button><button type="button" data-question="ขอใบเสนอราคาอย่างไร">ขอราคา</button></div>
+      <form class="sy-chat-handoff" hidden>
+        <label>อีเมลสำหรับตอบกลับ<input class="sy-chat-email" type="email" maxlength="254" required autocomplete="email" placeholder="you@company.com" /></label>
+        <label class="sy-chat-consent-label"><input class="sy-chat-consent" type="checkbox" required /> ยินยอมให้ส่งคำถามและบทสนทนานี้ไปยังทีมงานทางอีเมล</label>
+        <label class="sy-chat-honeypot" aria-hidden="true">Website<input class="sy-chat-honey" type="text" tabindex="-1" autocomplete="off" /></label>
+        <button class="sy-chat-handoff-submit" type="submit">ส่งให้ทีมงานทางอีเมล ↗</button>
+      </form>
+      <p class="sy-chat-status" role="status"></p>
+      <form class="sy-chat-form"><label class="sr-only" for="sy-chat-question-th">พิมพ์คำถาม</label><input id="sy-chat-question-th" class="sy-chat-question" type="text" maxlength="2000" placeholder="พิมพ์คำถามของคุณ…" /><button type="submit" aria-label="ส่งคำถาม">➤</button></form>
+    </section>
   </div>
 </body>
 </html>
