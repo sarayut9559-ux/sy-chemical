@@ -59,6 +59,7 @@
   }
   function answer(value) {
     const q = value.toLocaleLowerCase().trim();
+    if (/มีสินค้าอะไรบ้าง|มีสารเคมีอะไรบ้าง|มีผลิตภัณฑ์อะไรบ้าง|what products do you offer|what chemicals do you offer/i.test(q)) return copy.products;
     if (/ขอราคาอย่างไร|ขอใบเสนอราคาอย่างไร|how do i request a quote|how to request a quote/i.test(q)) return copy.quote;
     if (/ราคา|บาท|stock|พร้อมส่ง|มีสินค้า|สต็อก|price|cost|quotation for|availability|lead time|ระยะเวลา|ขนส่ง|shipping|จัดส่ง.*เมื่อ|dose|dosage|ปริมาณใช้|อัตราใช้|ผสม|mix|ความเข้มข้น|concentration|เกรด|grade|coa|sds|msds|certificate|ใบรับรอง|เอกสาร|ความปลอดภัย|อันตราย|safety|hazard|นำเข้า|ส่งออก|import|export|ชำระ|payment/i.test(q)) return null;
     if (/สินค้า|สารเคมี|ผลิตภัณฑ์|product|chemical|pac|chlorine|สารส้ม|alum|polymer|พอลิเมอร์/i.test(q)) return copy.products;
