@@ -19,6 +19,8 @@
     manualButton: 'Prepare email draft ↗',
     shortened: '[This draft contains a shortened question. Please paste the full text before sending.]',
     privacy: 'Basic answers use the information on this site. If you choose email handoff, your address, question and chat history go to our team for a reply.',
+    manualPrivacy: 'Basic answers use this site. Automatic email is not ready; a draft is prepared on your device and only sends if you open and send it yourself.',
+    manualConsent: 'I agree to prepare an email draft with my reply address and question. I will review it before sending.',
     empty: 'Please type a question first.',
     more: 'Please add a little more detail so we can send a useful question to the team.',
     consent: 'Please enter a valid email and agree to send your question.',
@@ -40,6 +42,8 @@
     manualButton: 'เตรียมร่างอีเมล ↗',
     shortened: '[ร่างนี้ย่อคำถามไว้ กรุณาเติมข้อความฉบับเต็มก่อนส่ง]',
     privacy: 'คำตอบพื้นฐานอ้างอิงข้อมูลบนเว็บไซต์ หากเลือกส่งต่อทางอีเมล ทีมงานจะได้รับอีเมลของคุณ คำถาม และประวัติแชตเพื่อตอบกลับ',
+    manualPrivacy: 'คำตอบพื้นฐานอ้างอิงข้อมูลบนเว็บไซต์ ระบบส่งอัตโนมัติยังไม่พร้อม ร่างอีเมลจะส่งได้ต่อเมื่อคุณเปิด ตรวจสอบ และกดส่งเอง',
+    manualConsent: 'ยินยอมให้เตรียมร่างอีเมลที่มีอีเมลติดต่อกลับและคำถามของฉัน เพื่อให้ฉันตรวจสอบก่อนกดส่งเอง',
     empty: 'กรุณาพิมพ์คำถามก่อนครับ',
     more: 'กรุณาเพิ่มรายละเอียดอีกเล็กน้อย เพื่อให้ส่งคำถามที่ชัดเจนให้ทีมงานได้ครับ',
     consent: 'กรุณาใส่อีเมลที่ถูกต้องและยินยอมให้ส่งคำถามครับ',
@@ -56,7 +60,9 @@
   const consent = root.querySelector('.sy-chat-consent');
   const status = root.querySelector('.sy-chat-status');
   const submitHandoff = root.querySelector('.sy-chat-handoff-submit');
+  const consentCopy = root.querySelector('.sy-chat-consent-copy');
   const automaticButton = submitHandoff.textContent;
+  const automaticConsent = consentCopy?.textContent;
   const privacyNote = root.querySelector('.sy-chat-note');
   if (privacyNote) privacyNote.textContent = copy.privacy;
   const transcript = [];
@@ -67,6 +73,8 @@
   function setAvailability(available) {
     canSend = available;
     submitHandoff.textContent = available ? automaticButton : copy.manualButton;
+    if (consentCopy) consentCopy.textContent = available ? automaticConsent : copy.manualConsent;
+    if (privacyNote) privacyNote.textContent = available ? copy.privacy : copy.manualPrivacy;
   }
   if (canSend === false) setAvailability(false);
 

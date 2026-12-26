@@ -13,7 +13,7 @@ function element() {
   };
 }
 function setup(language, { protocol = 'https:', uuid = true, fetchOk = true, available = true } = {}) {
-  const names = ['.sy-chat-toggle','.sy-chat-panel','.sy-chat-close','.sy-chat-messages','.sy-chat-form','.sy-chat-question','.sy-chat-handoff','.sy-chat-email','.sy-chat-consent','.sy-chat-status','.sy-chat-handoff-submit','.sy-chat-honey'];
+  const names = ['.sy-chat-toggle','.sy-chat-panel','.sy-chat-close','.sy-chat-messages','.sy-chat-form','.sy-chat-question','.sy-chat-handoff','.sy-chat-email','.sy-chat-consent','.sy-chat-consent-copy','.sy-chat-note','.sy-chat-status','.sy-chat-handoff-submit','.sy-chat-honey'];
   const els = Object.fromEntries(names.map(name => [name, element()]));
   const root = {
     dataset: { lang: language },
@@ -108,6 +108,8 @@ function setup(language, { protocol = 'https:', uuid = true, fetchOk = true, ava
     const { els, event, getRequest } = setup('th', { available: false });
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(els['.sy-chat-handoff-submit'].textContent, 'เตรียมร่างอีเมล ↗');
+    assert.match(els['.sy-chat-consent-copy'].textContent, /ตรวจสอบก่อนกดส่งเอง/);
+    assert.match(els['.sy-chat-note'].textContent, /ระบบส่งอัตโนมัติยังไม่พร้อม/);
     els['.sy-chat-toggle'].listeners.click();
     els['.sy-chat-question'].value = 'PAC 30% ราคาเท่าไร';
     els['.sy-chat-form'].listeners.submit(event);
