@@ -107,6 +107,7 @@ function setup(language, { protocol = 'https:', uuid = true, fetchOk = true, ava
   {
     const { els, event, getRequest } = setup('th', { available: false });
     await new Promise(resolve => setImmediate(resolve));
+    assert.equal(els['.sy-chat-handoff-submit'].textContent, 'เตรียมร่างอีเมล ↗');
     els['.sy-chat-toggle'].listeners.click();
     els['.sy-chat-question'].value = 'PAC 30% ราคาเท่าไร';
     els['.sy-chat-form'].listeners.submit(event);

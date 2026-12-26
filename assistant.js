@@ -16,6 +16,7 @@
     failed: 'The website could not confirm delivery. Please check for a reply before sending again. You can also open an email draft to review and send yourself:',
     offline: 'This downloaded preview cannot submit an inquiry. You can open an email draft, review it and send it yourself:',
     emailLink: 'Open email draft',
+    manualButton: 'Prepare email draft ↗',
     shortened: '[This draft contains a shortened question. Please paste the full text before sending.]',
     privacy: 'Basic answers use the information on this site. If you choose email handoff, your address, question and chat history go to our team for a reply.',
     empty: 'Please type a question first.',
@@ -36,6 +37,7 @@
     failed: 'เว็บไซต์ยังยืนยันการจัดส่งไม่ได้ กรุณาตรวจสอบการตอบกลับก่อนส่งซ้ำ หรือเปิดร่างอีเมลเพื่อตรวจสอบและส่งด้วยตนเอง:',
     offline: 'ไฟล์ตัวอย่างที่ดาวน์โหลดมายังส่งคำถามไม่ได้ คุณสามารถเปิดร่างอีเมล ตรวจสอบ แล้วกดส่งด้วยตนเองได้:',
     emailLink: 'เปิดร่างอีเมล',
+    manualButton: 'เตรียมร่างอีเมล ↗',
     shortened: '[ร่างนี้ย่อคำถามไว้ กรุณาเติมข้อความฉบับเต็มก่อนส่ง]',
     privacy: 'คำตอบพื้นฐานอ้างอิงข้อมูลบนเว็บไซต์ หากเลือกส่งต่อทางอีเมล ทีมงานจะได้รับอีเมลของคุณ คำถาม และประวัติแชตเพื่อตอบกลับ',
     empty: 'กรุณาพิมพ์คำถามก่อนครับ',
@@ -54,6 +56,7 @@
   const consent = root.querySelector('.sy-chat-consent');
   const status = root.querySelector('.sy-chat-status');
   const submitHandoff = root.querySelector('.sy-chat-handoff-submit');
+  const automaticButton = submitHandoff.textContent;
   const privacyNote = root.querySelector('.sy-chat-note');
   if (privacyNote) privacyNote.textContent = copy.privacy;
   const transcript = [];
@@ -61,11 +64,17 @@
   let requestId = '';
   let canSend = window.location.protocol === 'file:' ? false : null;
 
+  function setAvailability(available) {
+    canSend = available;
+    submitHandoff.textContent = available ? automaticButton : copy.manualButton;
+  }
+  if (canSend === false) setAvailability(false);
+
   if (canSend === null) {
     fetch('/api/escalate', { method: 'GET' })
       .then(response => response.ok ? response.json() : { available: false })
-      .then(data => { canSend = data.available === true; })
-      .catch(() => { canSend = false; });
+      .then(data => { setAvailability(data.available === true); })
+      .catch(() => { setAvailability(false); });
   }
 
   function say(role, value) {
