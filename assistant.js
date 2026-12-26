@@ -9,12 +9,16 @@
     quote: 'For a useful quotation, please include the product, grade or concentration, quantity, packaging and delivery destination. Our team will confirm the specifications and price.',
     contact: 'You can contact S.Y. Chemical by phone, WhatsApp or email. The contact section has the current channels.',
     process: 'Start with the application and water conditions, then confirm the product grade and supporting documents with our team before ordering.',
-    handoff: 'This needs a team review. Please leave your email below; the site will automatically send your question and this conversation to Sarayutchemical@gmail.com.',
+    handoff: 'This needs a team review. Enter your email and press Send; the website will submit your question and this conversation to our team.',
     sending: 'Sending your question…',
-    sent: 'Your question was sent to our team by email. They can reply to the address you supplied.',
-    failed: 'The email could not be sent just now. Please try again or email Sarayutchemical@gmail.com directly.',
-    offline: 'This downloaded preview cannot send email. The live site will use the secure email service after setup.',
+    sent: 'Our email service accepted your inquiry for delivery. The team can reply to the address you supplied.',
+    failed: 'The website could not confirm delivery. Please check for a reply before sending again. You can also open an email draft to review and send yourself:',
+    offline: 'This downloaded preview cannot submit an inquiry. You can open an email draft, review it and send it yourself:',
+    emailLink: 'Open email draft',
+    shortened: '[This draft contains a shortened question. Please paste the full text before sending.]',
+    privacy: 'Basic answers use the information on this site. If you choose email handoff, your address, question and chat history go to our team for a reply.',
     empty: 'Please type a question first.',
+    more: 'Please add a little more detail so we can send a useful question to the team.',
     consent: 'Please enter a valid email and agree to send your question.',
     error: 'Please try again in a moment.'
   } : {
@@ -24,12 +28,16 @@
     quote: 'เพื่อขอราคาให้ตรงงาน กรุณาระบุชื่อสินค้า เกรดหรือความเข้มข้น ปริมาณ บรรจุภัณฑ์ และสถานที่จัดส่ง ทีมงานจะตรวจสเปกและยืนยันราคาให้ครับ',
     contact: 'ติดต่อ S.Y. Chemical ได้ทางโทรศัพท์ WhatsApp หรืออีเมล ดูช่องทางทั้งหมดในส่วนติดต่อด้านล่างครับ',
     process: 'เริ่มจากลักษณะงานและสภาพน้ำ จากนั้นให้ทีมงานยืนยันเกรดสินค้าและเอกสารประกอบก่อนสั่งซื้อครับ',
-    handoff: 'เรื่องนี้ต้องให้ทีมงานตรวจสอบครับ กรุณาใส่อีเมลติดต่อกลับ ระบบจะส่งคำถามและบทสนทนานี้ไปที่ Sarayutchemical@gmail.com อัตโนมัติ',
+    handoff: 'เรื่องนี้ต้องให้ทีมงานตรวจสอบครับ กรุณากรอกอีเมลแล้วกดส่ง ระบบจะส่งคำถามและบทสนทนานี้ให้ทีมงาน',
     sending: 'กำลังส่งคำถามทางอีเมล…',
-    sent: 'ส่งคำถามให้ทีมงานทางอีเมลแล้วครับ ทีมงานสามารถตอบกลับตามอีเมลที่ให้ไว้',
-    failed: 'ยังส่งอีเมลไม่สำเร็จ กรุณาลองใหม่หรือส่งตรงไปที่ Sarayutchemical@gmail.com ครับ',
-    offline: 'ไฟล์ตัวอย่างที่ดาวน์โหลดมายังส่งอีเมลไม่ได้ ระบบส่งจริงจะทำงานหลังตั้งค่าบริการอีเมลบนเว็บ',
+    sent: 'ระบบอีเมลรับคำถามเพื่อจัดส่งแล้วครับ ทีมงานสามารถตอบกลับตามอีเมลที่ให้ไว้',
+    failed: 'เว็บไซต์ยังยืนยันการจัดส่งไม่ได้ กรุณาตรวจสอบการตอบกลับก่อนส่งซ้ำ หรือเปิดร่างอีเมลเพื่อตรวจสอบและส่งด้วยตนเอง:',
+    offline: 'ไฟล์ตัวอย่างที่ดาวน์โหลดมายังส่งคำถามไม่ได้ คุณสามารถเปิดร่างอีเมล ตรวจสอบ แล้วกดส่งด้วยตนเองได้:',
+    emailLink: 'เปิดร่างอีเมล',
+    shortened: '[ร่างนี้ย่อคำถามไว้ กรุณาเติมข้อความฉบับเต็มก่อนส่ง]',
+    privacy: 'คำตอบพื้นฐานอ้างอิงข้อมูลบนเว็บไซต์ หากเลือกส่งต่อทางอีเมล ทีมงานจะได้รับอีเมลของคุณ คำถาม และประวัติแชตเพื่อตอบกลับ',
     empty: 'กรุณาพิมพ์คำถามก่อนครับ',
+    more: 'กรุณาเพิ่มรายละเอียดอีกเล็กน้อย เพื่อให้ส่งคำถามที่ชัดเจนให้ทีมงานได้ครับ',
     consent: 'กรุณาใส่อีเมลที่ถูกต้องและยินยอมให้ส่งคำถามครับ',
     error: 'กรุณาลองใหม่อีกครั้งครับ'
   };
@@ -44,6 +52,8 @@
   const consent = root.querySelector('.sy-chat-consent');
   const status = root.querySelector('.sy-chat-status');
   const submitHandoff = root.querySelector('.sy-chat-handoff-submit');
+  const privacyNote = root.querySelector('.sy-chat-note');
+  if (privacyNote) privacyNote.textContent = copy.privacy;
   const transcript = [];
   let pendingQuestion = '';
   let requestId = '';
@@ -58,16 +68,50 @@
     if (transcript.length > 20) transcript.shift();
   }
   function answer(value) {
-    const q = value.toLocaleLowerCase().trim();
-    if (/มีสินค้าอะไรบ้าง|มีสารเคมีอะไรบ้าง|มีผลิตภัณฑ์อะไรบ้าง|what products do you offer|what chemicals do you offer/i.test(q)) return copy.products;
-    if (/ขอราคาอย่างไร|ขอใบเสนอราคาอย่างไร|how do i request a quote|how to request a quote/i.test(q)) return copy.quote;
-    if (/ราคา|บาท|stock|พร้อมส่ง|มีสินค้า|สต็อก|price|cost|quotation for|availability|lead time|ระยะเวลา|ขนส่ง|shipping|จัดส่ง.*เมื่อ|dose|dosage|ปริมาณใช้|อัตราใช้|ผสม|mix|ความเข้มข้น|concentration|เกรด|grade|coa|sds|msds|certificate|ใบรับรอง|เอกสาร|ความปลอดภัย|อันตราย|safety|hazard|นำเข้า|ส่งออก|import|export|ชำระ|payment/i.test(q)) return null;
-    if (/สินค้า|สารเคมี|ผลิตภัณฑ์|product|chemical|pac|chlorine|สารส้ม|alum|polymer|พอลิเมอร์/i.test(q)) return copy.products;
+    const q = value.toLocaleLowerCase().trim().replace(/[?!.ฯ。]+$/g, '').trim();
+    // Only an entire FAQ question can bypass the handoff rules. A mixed inquiry
+    // such as “what products do you offer and what is the price?” needs a person.
+    if (/^(มีสินค้าอะไรบ้าง|มีสารเคมีอะไรบ้าง|มีผลิตภัณฑ์อะไรบ้าง|what products do you offer|what chemicals do you offer)(ครับ|คะ|ค่ะ)?$/i.test(q)) return copy.products;
+    if (/^(ขอราคาอย่างไร|ขอใบเสนอราคาอย่างไร|how do i request a quote|how to request a quote)(ครับ|คะ|ค่ะ)?$/i.test(q)) return copy.quote;
+    if (/ราคา|บาท|stock|พร้อมส่ง|มีสินค้า|สต็อก|price|cost|quotation for|availability|lead time|ระยะเวลา|ขนส่ง|shipping|จัดส่ง.*เมื่อ|dose|dosage|ปริมาณใช้|อัตราใช้|ผสม|mix|ความเข้มข้น|concentration|เกรด|grade|coa|sds|msds|certificate|ใบรับรอง|เอกสาร|ความปลอดภัย|อันตราย|safety|hazard|นำเข้า|ส่งออก|import|export|ชำระ|payment|แนะนำ|เหมาะ|ใช้ตัวไหน|เลือกตัวไหน|สเปก|specification|recommend|suitable|which chemical/i.test(q)) return null;
+    if (/\b(pac|tcca|stpp|stmp|cpam|apam|edta|hcl|naoh|alum|chlorine)\b|สารส้ม|พอลิเมอร์|โซดาไฟ|กรดเกลือ/i.test(q)) return null;
+    if (/สินค้า|สารเคมี|ผลิตภัณฑ์|product|chemical/i.test(q)) return copy.products;
     if (/พื้นที่|ประเทศ|จังหวัด|ลาว|ไทย|where|area|serve|thailand|laos|lao pdr/i.test(q)) return copy.areas;
     if (/ขอราคา|ใบเสนอราคา|สอบถามราคา|quote|rfq|inquiry/i.test(q)) return copy.quote;
     if (/ติดต่อ|โทร|อีเมล|ไลน์|contact|phone|email|whatsapp/i.test(q)) return copy.contact;
     if (/เริ่ม|เลือก|วิธีการ|ขั้นตอน|process|how to start|choose/i.test(q)) return copy.process;
     return null;
+  }
+  function newRequestId() {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    return 'req-' + Date.now().toString(36) + '-' + (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 24).padEnd(16, '0');
+  }
+  function showEmailFallback(message, replyEmail, inquiry) {
+    const shortQuestion = inquiry.slice(0, 500);
+    const draft = 'Reply email: ' + replyEmail + '\n\nQuestion:\n' + shortQuestion +
+      (inquiry.length > 500 ? '\n\n' + copy.shortened : '');
+    const link = document.createElement('a');
+    link.href = 'mailto:Sarayutchemical@gmail.com?subject=' + encodeURIComponent('S.Y. Chemical website inquiry') + '&body=' + encodeURIComponent(draft);
+    link.textContent = copy.emailLink;
+    link.style.textDecoration = 'underline';
+    link.style.fontWeight = '800';
+    status.textContent = message + ' ';
+    status.appendChild(link);
+  }
+  function inquiryPayload(replyEmail, inquiry, id) {
+    // The latest user question is already in `question`; the handoff prompt is
+    // not useful context. Keep older chat within the API's 12 KB body limit.
+    const payload = {
+      email: replyEmail, question: inquiry,
+      conversation: transcript.slice(0, -2).slice(-12),
+      language: en ? 'en' : 'th', consent: true,
+      website: root.querySelector('.sy-chat-honey').value,
+      requestId: id
+    };
+    while (payload.conversation.length && new TextEncoder().encode(JSON.stringify(payload)).length > 11500) {
+      payload.conversation.shift();
+    }
+    return payload;
   }
   function open() {
     panel.hidden = false;
@@ -94,6 +138,7 @@
     status.textContent = '';
     say('user', value);
     question.value = '';
+    if (value.length < 4) { say('bot', copy.more); return; }
     const response = answer(value);
     if (response) {
       say('bot', response);
@@ -103,39 +148,36 @@
       say('bot', copy.handoff);
       handoff.hidden = false;
       pendingQuestion = value;
-      requestId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random();
+      requestId = newRequestId();
       email.focus();
     }
   });
   handoff.addEventListener('submit', async event => {
     event.preventDefault();
     if (!pendingQuestion || !email.validity.valid || !consent.checked) { status.textContent = copy.consent; return; }
-    if (window.location.protocol === 'file:') { status.textContent = copy.offline; return; }
+    const replyEmail = email.value.trim();
+    const inquiry = pendingQuestion;
+    const id = requestId;
+    if (window.location.protocol === 'file:') { showEmailFallback(copy.offline, replyEmail, inquiry); return; }
     submitHandoff.disabled = true;
     status.textContent = copy.sending;
     try {
       const response = await fetch('/api/escalate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: email.value.trim(),
-          question: pendingQuestion,
-          conversation: transcript.slice(-12),
-          language: en ? 'en' : 'th',
-          consent: true,
-          website: root.querySelector('.sy-chat-honey').value,
-          requestId
-        })
+        body: JSON.stringify(inquiryPayload(replyEmail, inquiry, id))
       });
       if (!response.ok) throw new Error('send_failed');
       status.textContent = copy.sent;
       say('bot', copy.sent);
-      handoff.hidden = true;
-      pendingQuestion = '';
-      email.value = '';
-      consent.checked = false;
+      if (requestId === id) {
+        handoff.hidden = true;
+        pendingQuestion = '';
+        email.value = '';
+        consent.checked = false;
+      }
     } catch {
-      status.textContent = copy.failed;
+      showEmailFallback(copy.failed, replyEmail, inquiry);
     } finally {
       submitHandoff.disabled = false;
     }
