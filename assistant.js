@@ -13,6 +13,7 @@
     sending: 'Sending your question…',
     sent: 'Your question was sent to our team by email. They can reply to the address you supplied.',
     failed: 'The email could not be sent just now. Please try again or email sales@sy-chemical.com directly.',
+    offline: 'This downloaded preview cannot send email. The live site will use the secure email service after setup.',
     empty: 'Please type a question first.',
     consent: 'Please enter a valid email and agree to send your question.',
     error: 'Please try again in a moment.'
@@ -27,6 +28,7 @@
     sending: 'กำลังส่งคำถามทางอีเมล…',
     sent: 'ส่งคำถามให้ทีมงานทางอีเมลแล้วครับ ทีมงานสามารถตอบกลับตามอีเมลที่ให้ไว้',
     failed: 'ยังส่งอีเมลไม่สำเร็จ กรุณาลองใหม่หรือส่งตรงไปที่ sales@sy-chemical.com ครับ',
+    offline: 'ไฟล์ตัวอย่างที่ดาวน์โหลดมายังส่งอีเมลไม่ได้ ระบบส่งจริงจะทำงานหลังตั้งค่าบริการอีเมลบนเว็บ',
     empty: 'กรุณาพิมพ์คำถามก่อนครับ',
     consent: 'กรุณาใส่อีเมลที่ถูกต้องและยินยอมให้ส่งคำถามครับ',
     error: 'กรุณาลองใหม่อีกครั้งครับ'
@@ -107,6 +109,7 @@
   handoff.addEventListener('submit', async event => {
     event.preventDefault();
     if (!pendingQuestion || !email.validity.valid || !consent.checked) { status.textContent = copy.consent; return; }
+    if (window.location.protocol === 'file:') { status.textContent = copy.offline; return; }
     submitHandoff.disabled = true;
     status.textContent = copy.sending;
     try {
